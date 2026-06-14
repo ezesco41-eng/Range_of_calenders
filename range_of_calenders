@@ -1,0 +1,18 @@
+# (7) Range of Calendars:
+
+import calendar
+
+year = int(input("Enter year: "))
+
+def get_month_num(inp):
+    try:
+        return int(inp)
+    except ValueError:
+        return list(calendar.month_name).index(inp.capitalize())
+
+start_m = get_month_num(input("Enter start month: "))
+end_m = get_month_num(input("Enter end month: "))
+
+# Loop through the range of months
+for m in range(start_m, end_m + 1):
+    print(calendar.month(year, m))
